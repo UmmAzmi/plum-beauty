@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#281521">
+  <meta name="description" content="PLUM BEAUTY STUDIO — волосы, окрашивание, маникюр и педикюр.">
+  <title>PLUM BEAUTY STUDIO — пространство красоты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --plum: #321b2b;
+      --plum-deep: #24131f;
+      --berry: #704054;
+      --mauve: #b58d98;
+      --champagne: #d9c3ad;
+      --ivory: #f7f1eb;
+      --paper: #eee5de;
+      --ink: #33262d;
+      --muted: #88777d;
+      --line: rgba(77, 48, 62, .18);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .announcement {
+      background: var(--plum-deep); color: #e9d9d0; text-align: center;
+      padding: 9px 18px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+    }
+    header {
+      position: absolute; z-index: 5; top: 34px; left: 0; width: 100%;
+      padding: 25px 6.5%; display: flex; align-items: center; justify-content: space-between;
+      color: white; border-bottom: 1px solid rgba(255,255,255,.22);
+    }
+    .logo { font-family: var(--serif); font-size: 24px; letter-spacing: .13em; line-height: 1; }
+    .logo small { display: block; font: 9px var(--sans); letter-spacing: .38em; margin-top: 7px; text-align: center; }
+    nav { display: flex; align-items: center; gap: 31px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    nav a { opacity: .88; transition: opacity .2s; }
+    nav a:hover { opacity: 1; }
+    .nav-cta { border: 1px solid rgba(255,255,255,.65); padding: 13px 19px; }
+    .menu-toggle { display: none; color: white; background: none; border: 0; font-size: 23px; cursor: pointer; }
+    .hero {
+      min-height: 740px; height: min(850px, 94vh); position: relative; overflow: hidden;
+      display: flex; align-items: center; color: white; background: #422536;
+    }
+    .hero-photo {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(34,17,29,.92) 0%, rgba(45,23,39,.78) 42%, rgba(45,23,39,.15) 100%),
+        linear-gradient(0deg, rgba(30,16,26,.42), transparent 50%),
+        url("https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=2000&q=88") center 36%/cover;
+      transform: scale(1.02);
+    }
+    .hero::after { content:""; position:absolute; right:-10%; top:13%; width:48vw; height:75%; border:1px solid rgba(226,201,184,.28); border-radius:48% 48% 0 0; pointer-events:none; }
+    .hero-content { position: relative; z-index: 1; width: min(680px, 88%); margin-left: 10%; padding-top: 75px; }
+    .eyebrow { font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--champagne); }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font: 400 clamp(54px, 7.5vw, 104px)/.99 var(--serif); letter-spacing: -.035em; margin: 25px 0 24px; }
+    h1 em { color: #d9b9b9; font-weight: 400; }
+    .hero-copy { color: rgba(255,255,255,.78); font-size: 14px; line-height: 1.9; max-width: 390px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 18px;
+      padding: 17px 24px; background: var(--champagne); color: var(--plum-deep);
+      border: 1px solid var(--champagne); font-size: 10px; letter-spacing: .18em;
+      text-transform: uppercase; transition: .25s; cursor: pointer;
+    }
+    .button:hover { background: transparent; color: var(--champagne); }
+    .button-outline { background: transparent; color: white; border-color: rgba(255,255,255,.55); margin-left: 10px; }
+    .button-outline:hover { background: white; color: var(--plum); }
+    .hero-note { position: absolute; z-index: 1; right: 6.5%; bottom: 45px; color: rgba(255,255,255,.7); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .section { padding: 112px 8%; }
+    .section-heading { max-width: 650px; margin: 0 auto 55px; text-align: center; }
+    .section-heading .eyebrow { color: var(--berry); }
+    h2 { font: 400 clamp(38px, 5vw, 62px)/1.08 var(--serif); color: var(--plum); margin: 17px 0; }
+    .section-heading p { color: var(--muted); font-size: 13px; line-height: 1.9; max-width: 490px; margin: 0 auto; }
+    .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: center; background: var(--paper); }
+    .intro-image {
+      min-height: 510px; position: relative; overflow: hidden;
+      background: linear-gradient(0deg,rgba(43,24,37,.12),rgba(43,24,37,.02)),
+      url("https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1100&q=85") center/cover;
+    }
+    .intro-image::after { content:""; position:absolute; inset:18px; border:1px solid rgba(255,255,255,.65); }
+    .intro-copy .eyebrow { color: var(--berry); }
+    .intro-copy h2 { max-width: 480px; }
+    .intro-copy p { color: #796b70; font-size: 13px; line-height: 2; max-width: 460px; }
+    .signature { color: var(--berry); font: italic 24px var(--serif); margin-top: 28px; }
+    .services { background: var(--ivory); }
+    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 1120px; margin: auto; }
+    .service-card { position: relative; min-height: 510px; overflow: hidden; color: white; background: var(--plum); }
+    .service-card .photo { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .7s; }
+    .service-card:hover .photo { transform: scale(1.045); }
+    .hair-photo { background-image: linear-gradient(0deg,rgba(34,17,29,.91),rgba(34,17,29,.03) 75%),url("https://images.unsplash.com/photo-1560869713-7d0a29430803?auto=format&fit=crop&w=1000&q=85"); }
+    .nail-photo { background-image: linear-gradient(0deg,rgba(34,17,29,.91),rgba(34,17,29,.03) 75%),url("https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85"); }
+    .service-content { position: absolute; left: 38px; right: 35px; bottom: 35px; }
+    .service-number { font: 16px var(--serif); color: var(--champagne); }
+    .service-content h3 { font: 42px var(--serif); margin: 10px 0 14px; }
+    .service-content p { font-size: 12px; line-height: 1.8; color: rgba(255,255,255,.78); max-width: 390px; }
+    .service-link { display: inline-block; margin-top: 12px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; border-bottom: 1px solid var(--champagne); padding-bottom: 8px; color: var(--champagne); }
+    .details { background: var(--plum); color: white; }
+    .details .section-heading h2 { color: white; }
+    .details .section-heading p { color: rgba(255,255,255,.65); }
+    .details .eyebrow { color: var(--champagne); }
+    .detail-grid { display: grid; grid-template-columns: repeat(3,1fr); max-width: 1120px; margin: auto; border-top: 1px solid rgba(255,255,255,.2); border-bottom: 1px solid rgba(255,255,255,.2); }
+    .detail { padding: 35px 28px; border-right: 1px solid rgba(255,255,255,.2); }
+    .detail:last-child { border-right: 0; }
+    .detail span { color: var(--champagne); font: 22px var(--serif); }
+    .detail h3 { font: 25px var(--serif); margin: 17px 0 10px; }
+    .detail p { color: rgba(255,255,255,.65); font-size: 12px; line-height: 1.8; margin: 0; }
+    .gallery { background: #e9ded7; }
+    .gallery-grid { display: grid; grid-template-columns: 1.1fr .9fr 1fr; gap: 15px; max-width: 1120px; margin: auto; }
+    .gallery-item { min-height: 310px; background-size: cover; background-position: center; }
+    .gallery-item:nth-child(1) { background-image: url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85"); }
+    .gallery-item:nth-child(2) { background-image: url("https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=85"); }
+    .gallery-item:nth-child(3) { background-image: url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=85"); }
+    .gallery-note { text-align: center; color: #88777d; font-size: 10px; letter-spacing: .08em; margin: 20px 0 0; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; background: var(--ivory); }
+    .contact h2 { max-width: 450px; }
+    .contact-copy > p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .contact-list { margin-top: 34px; }
+    .contact-row { padding: 17px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 110px 1fr; gap: 15px; font-size: 12px; }
+    .contact-row span:first-child { color: var(--muted); }
+    .booking-panel { background: var(--plum); color: white; padding: 45px; align-self: center; position: relative; }
+    .booking-panel::before { content:""; position:absolute; inset:12px; border:1px solid rgba(217,195,173,.35); pointer-events:none; }
+    .booking-panel h3 { font: 36px/1.15 var(--serif); margin: 0 0 15px; position: relative; }
+    .booking-panel p { color: rgba(255,255,255,.68); font-size: 12px; line-height: 1.8; margin-bottom: 26px; position: relative; }
+    .booking-panel .button { position: relative; }
+    footer { background: var(--plum-deep); color: rgba(255,255,255,.7); padding: 32px 8%; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 10px; letter-spacing: .08em; }
+    footer .logo { color: white; font-size: 19px; }
+    .modal-backdrop { display:none; position:fixed; inset:0; z-index:20; background:rgba(22,10,18,.72); padding:20px; align-items:center; justify-content:center; }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:min(440px,100%); background:var(--ivory); padding:38px; position:relative; }
+    .modal h3 { font:32px var(--serif); color:var(--plum); margin:0 0 12px; }
+    .modal p { color:var(--muted); font-size:12px; line-height:1.8; }
+    .modal-close { position:absolute; right:15px; top:12px; background:none; border:0; font-size:25px; cursor:pointer; color:var(--plum); }
+    .modal .button { margin-top:10px; }
+    @media (max-width: 850px) {
+      header { padding:20px 5%; }
+      nav { gap:16px; font-size:9px; }
+      .section { padding:85px 6%; }
+      .intro { gap:6%; }
+      .intro-image { min-height:430px; }
+      .service-card { min-height:440px; }
+      .service-content { left:25px; right:25px; }
+      .booking-panel { padding:35px; }
+    }
+    @media (max-width: 650px) {
+      .announcement { font-size:8px; letter-spacing:.14em; }
+      header { top:31px; padding:17px 6%; }
+      .logo { font-size:20px; }
+      .menu-toggle { display:block; }
+      nav { display:none; position:absolute; top:100%; left:0; right:0; background:var(--plum-deep); padding:22px 6% 28px; flex-direction:column; align-items:flex-start; gap:22px; font-size:11px; }
+      nav.open { display:flex; }
+      .hero { min-height:690px; height:90vh; }
+      .hero-photo { background-position:58% center; background-image:linear-gradient(90deg,rgba(34,17,29,.88),rgba(45,23,39,.45)),linear-gradient(0deg,rgba(30,16,26,.45),transparent 60%),url("https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=1200&q=85"); }
+      .hero-content { margin-left:7%; padding-top:45px; }
+      h1 { font-size:clamp(53px,14vw,78px); }
+      .hero-copy { font-size:13px; max-width:320px; }
+      .hero .button { padding:15px 16px; font-size:9px; }
+      .button-outline { margin:10px 0 0; }
+      .hero-note { display:none; }
+      .section { padding:72px 6%; }
+      .intro, .contact { grid-template-columns:1fr; gap:38px; }
+      .intro-image { min-height:420px; order:2; }
+      .intro-copy { order:1; }
+      .service-grid { grid-template-columns:1fr; gap:15px; }
+      .service-card { min-height:470px; }
+      .detail-grid { grid-template-columns:1fr; }
+      .detail { border-right:0; border-bottom:1px solid rgba(255,255,255,.2); padding:27px 12px; }
+      .detail:last-child { border-bottom:0; }
+      .gallery-grid { grid-template-columns:1fr 1fr; }
+      .gallery-item { min-height:220px; }
+      .gallery-item:last-child { display:none; }
+      .booking-panel { padding:38px 30px; }
+      footer { flex-direction:column; text-align:center; padding:30px 6%; }
+      .contact-row { grid-template-columns:95px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Beauty is an art · Your time to shine</div>
+
+  <header>
+    <a class="logo" href="#home" aria-label="Plum Beauty Studio">PLUM<small>BEAUTY STUDIO</small></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    <nav id="navigation">
+      <a href="#about">О студии</a>
+      <a href="#services">Услуги</a>
+      <a href="#details">Наш подход</a>
+      <a href="#contacts">Контакты</a>
+      <a class="nav-cta" href="#contacts">Записаться</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-photo"></div>
+      <div class="hero-content">
+        <div class="eyebrow">Beauty · Style · Confidence</div>
+        <h1>Красота<br>в твоём<br><em>стиле.</em></h1>
+        <p class="hero-copy">Пространство, где профессиональный подход встречается с любовью к деталям. Найдите свой образ и почувствуйте себя по-особенному.</p>
+        <a class="button" href="#services">Открыть мир красоты <span>↗</span></a>
+        <a class="button button-outline" href="#contacts">Связаться с нами</a>
+      </div>
+      <div class="hero-note">A little more beautiful every day</div>
+    </section>
+
+    <section class="section intro" id="about">
+      <div class="intro-image" role="img" aria-label="Портрет в эстетике beauty editorial"></div>
+      <div class="intro-copy">
+        <div class="eyebrow">Welcome to Plum</div>
+        <h2>Ваше время быть собой</h2>
+        <p>Мы верим, что красота — это не шаблон, а индивидуальность. Внимание к вашим пожеланиям, профессиональные техники и забота на каждом этапе помогают создавать образ, который отражает именно вас.</p>
+        <p>Здесь будет рассказ о салоне, его ценностях и особенном подходе к гостям.</p>
+        <div class="signature">With love, your beauty team</div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="section-heading">
+        <div class="eyebrow">Discover your beauty</div>
+        <h2>Искусство деталей</h2>
+        <p>От выразительного образа до безупречного ухода — выберите то, что подходит именно вам.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="photo hair-photo"></div>
+          <div class="service-content">
+            <span class="service-number">01 / HAIR STUDIO</span>
+            <h3>Волосы</h3>
+            <p>Женские и мужские стрижки, окрашивание, AirTouch, сложные техники и профессиональный уход.</p>
+            <a class="service-link" href="#hair-details">Подробнее об услугах ↗</a>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="photo nail-photo"></div>
+          <div class="service-content">
+            <span class="service-number">02 / NAIL STUDIO</span>
+            <h3>Ногтевой сервис</h3>
+            <p>Маникюр, педикюр, SMART-технологии, аккуратное покрытие и внимание к каждой детали.</p>
+            <a class="service-link" href="#nail-details">Подробнее об услугах ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section details" id="details">
+      <div class="section-heading">
+        <div class="eyebrow">Our services</div>
+        <h2>Профессионализм в каждой детали</h2>
+        <p>Здесь можно будет разместить полный перечень процедур, цены и продолжительность — после согласования с салоном.</p>
+      </div>
+      <div class="detail-grid">
+        <div class="detail" id="hair-details">
+          <span>01</span>
+          <h3>Hair Studio</h3>
+          <p>Женские стрижки<br>Мужские стрижки<br>Окрашивание волос<br>AirTouch и сложные техники<br>Уход и восстановление</p>
+        </div>
+        <div class="detail" id="nail-details">
+          <span>02</span>
+          <h3>Nail Studio</h3>
+          <p>Маникюр<br>SMART-маникюр<br>Педикюр<br>SMART-педикюр<br>Покрытие и уход</p>
+        </div>
+        <div class="detail">
+          <span>03</span>
+          <h3>Индивидуальный подход</h3>
+          <p>Подбор процедуры с учётом ваших пожеланий. Здесь можно добавить информацию о консультации и стандартах работы.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery">
+      <div class="section-heading">
+        <div class="eyebrow">Beauty moments</div>
+        <h2>Вдохновение в деталях</h2>
+        <p>В этой галерее позже появятся реальные фотографии работ мастеров салона.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" role="img" aria-label="Пример beauty-фотографии"></div>
+        <div class="gallery-item" role="img" aria-label="Пример beauty-фотографии"></div>
+        <div class="gallery-item" role="img" aria-label="Пример beauty-фотографии"></div>
+      </div>
+      <p class="gallery-note">ДЕМОНСТРАЦИОННЫЕ ИЗОБРАЖЕНИЯ · БУДУТ ЗАМЕНЕНЫ ФОТОГРАФИЯМИ САЛОНА</p>
+    </section>
+
+    <section class="section contact" id="contacts">
+      <div class="contact-copy">
+        <div class="eyebrow">We are waiting for you</div>
+        <h2>Время уделить внимание себе</h2>
+        <p>Будем рады помочь подобрать услугу и ответить на ваши вопросы.</p>
+        <div class="contact-list">
+          <div class="contact-row"><span>Адрес</span><strong>[Здесь будет адрес салона]</strong></div>
+          <div class="contact-row"><span>Телефон</span><strong>[Здесь будет номер телефона]</strong></div>
+          <div class="contact-row"><span>График</span><strong>[Здесь будет график работы]</strong></div>
+          <div class="contact-row"><span>Соцсети</span><strong>[Здесь будут ссылки на соцсети]</strong></div>
+        </div>
+      </div>
+      <div class="booking-panel">
+        <h3>Ваш следующий beauty-момент начинается здесь.</h3>
+        <p>Свяжитесь с нами, чтобы уточнить свободное время и записаться на удобную дату.</p>
+        <button class="button" id="bookingButton">Записаться <span>↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="logo" href="#home">PLUM<small>BEAUTY STUDIO</small></a>
+    <span>© 2026 PLUM BEAUTY STUDIO · DEMO CONCEPT</span>
+    <a href="#home">Наверх ↑</a>
+  </footer>
+
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">×</button>
+      <h3 id="modalTitle">Онлайн-запись</h3>
+      <p>Это демонстрационный макет. После согласования сайта здесь можно подключить запись через мессенджер или онлайн-форму.</p>
+      <button class="button" id="modalOk">Понятно</button>
+    </div>
+  </div>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('#navigation');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navigation.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    navigation.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navigation.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.textContent = '☰';
+      });
+    });
+    const modal = document.querySelector('#demoModal');
+    document.querySelector('#bookingButton').addEventListener('click', () => modal.classList.add('open'));
+    document.querySelector('#closeModal').addEventListener('click', () => modal.classList.remove('open'));
+    document.querySelector('#modalOk').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', event => {
+      if (event.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
